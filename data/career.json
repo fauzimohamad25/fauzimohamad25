@@ -1,0 +1,14 @@
+{
+  "rangeStart": "2018-07",
+  "rangeEnd": "2027-01",
+  "lanes": [
+    { "role": "AI Data QA Reviewer", "org": "Welo Data · Project Cursa", "start": "2026-11", "end": null, "kind": "ai" },
+    { "role": "Technical Workflow Specialist", "org": "Mercor · Project Odin", "start": "2026-10", "end": null, "kind": "ai" },
+    { "role": "Music Annotator", "org": "Beatpulselabs · remote", "start": "2026-04", "end": null, "kind": "ai" },
+    { "role": "Project Manager & Producer", "org": "PT Neo Trix Asia · Jakarta", "start": "2025-01", "end": "2026-02", "kind": "pm" },
+    { "role": "Music Composer & Licensing", "org": "Charm Animation Intl · Jakarta", "start": "2023-05", "end": "2024-12", "kind": "music" },
+    { "role": "Music Producer", "org": "Fiverr · remote", "start": "2021-07", "end": "2023-05", "kind": "music" },
+    { "role": "Secretariat Admin Intern", "org": "PT Pos Indonesia · Bandung", "start": "2021-07", "end": "2022-01", "kind": "admin" },
+    { "role": "B.Sc. Information Systems", "org": "Telkom University · Bandung", "start": "2018-08", "end": "2023-02", "kind": "edu" }
+  ]
+}
