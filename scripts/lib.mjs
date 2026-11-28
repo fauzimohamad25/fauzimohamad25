@@ -5,18 +5,15 @@ export const THEMES = {
   dark: {
     surface: '#161b22', raised: '#1c2230', border: '#30363d', grid: '#21262d',
     text: '#e6edf3', muted: '#9198a1', dim: '#6e7681', today: '#f85149', live: '#3fb950',
-    pillar: { delivery: '#f5a524', ai: '#2dd4bf', creative: '#a78bfa', ops: '#94a3b8', edu: '#60a5fa' },
+    pillar: { ai: '#2dd4bf', build: '#60a5fa', delivery: '#f5a524', edu: '#94a3b8', ops: '#94a3b8', side: '#8b87a8' },
   },
   light: {
     surface: '#f6f8fa', raised: '#ffffff', border: '#d0d7de', grid: '#e4e8ec',
     text: '#1f2328', muted: '#59636e', dim: '#818b98', today: '#cf222e', live: '#1a7f37',
-    pillar: { delivery: '#b45309', ai: '#0f766e', creative: '#6d28d9', ops: '#475569', edu: '#1d4ed8' },
+    pillar: { ai: '#0f766e', build: '#1d4ed8', delivery: '#b45309', edu: '#57606a', ops: '#57606a', side: '#7d7896' },
   },
 };
 
-export const PILLAR_LABEL = {
-  delivery: 'Project delivery', ai: 'AI data quality', creative: 'Creative production', ops: 'Operations', edu: 'Education',
-};
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -64,42 +61,43 @@ const box = (t, x, y, w, h, o = {}) =>
 /* ------------------------------------------------------------------ hero */
 
 export function renderHero(t, p) {
-  const W = 1000, H = 330;
+  const W = 1000, H = 360;
   const P = t.pillar;
   let b = box(t, 0.5, 0.5, W - 1, H - 1, { rx: 18 });
   b += `<defs>
-    <radialGradient id="g1" cx="1" cy="0" r="1"><stop offset="0" stop-color="${P.creative}" stop-opacity=".16"/><stop offset="1" stop-color="${P.creative}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g1" cx="1" cy="0" r="1"><stop offset="0" stop-color="${P.build}" stop-opacity=".16"/><stop offset="1" stop-color="${P.build}" stop-opacity="0"/></radialGradient>
     <radialGradient id="g2" cx=".55" cy="1.1" r=".8"><stop offset="0" stop-color="${P.ai}" stop-opacity=".12"/><stop offset="1" stop-color="${P.ai}" stop-opacity="0"/></radialGradient>
     <radialGradient id="g3" cx="0" cy="0" r=".7"><stop offset="0" stop-color="${P.delivery}" stop-opacity=".10"/><stop offset="1" stop-color="${P.delivery}" stop-opacity="0"/></radialGradient>
   </defs>`;
   for (const g of ['g1', 'g2', 'g3']) b += `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18" fill="url(#${g})"/>`;
 
   // eyebrow: one colored tspan per pillar
-  b += `<text x="48" y="74" class="sans fade" font-size="13" font-weight="700" letter-spacing="2">${p.eyebrow
+  b += `<text x="48" y="88" class="sans fade" font-size="13" font-weight="700" letter-spacing="2">${p.eyebrow
     .map(([s, k], i) => `${i ? `<tspan fill="${t.dim}">  ·  </tspan>` : ''}<tspan fill="${P[k]}">${esc(s)}</tspan>`).join('')}</text>`;
-  b += `<g class="fade">${T(46, 140, p.name, { size: 56, weight: 800, fill: t.text, ls: -1.2 })}</g>`;
-  p.statement.forEach((line, i) => (b += T(48, 186 + i * 28, line, { size: 19, fill: t.muted })));
-  ['delivery', 'ai', 'creative'].forEach((k, i) =>
-    (b += `<rect class="grow" x="${48 + i * 104}" y="252" width="96" height="6" rx="3" fill="${P[k]}"${delay(0.2 + i * 0.15)}/>`));
-  b += T(48, 290, p.location, { size: 14, fill: t.dim });
+  b += `<g class="fade">${T(46, 154, p.name, { size: 56, weight: 800, fill: t.text, ls: -1.2 })}</g>`;
+  p.statement.forEach((line, i) => (b += T(48, 200 + i * 28, line, { size: 19, fill: t.muted })));
+  p.eyebrow.map(([, k]) => k).forEach((k, i) =>
+    (b += `<rect class="grow" x="${48 + i * 104}" y="266" width="96" height="6" rx="3" fill="${P[k]}"${delay(0.2 + i * 0.15)}/>`));
+  b += T(48, 304, p.location, { size: 14, fill: t.dim });
 
   // "now" panel
-  const NX = 600, NY = 44, NW = 352, NH = 244;
+  const NX = 600, NY = 40, NW = 352, NH = 280;
   b += box(t, NX, NY, NW, NH, { fill: t.raised });
   b += `<circle class="pulse" cx="${NX + 26}" cy="${NY + 30}" r="5" fill="${t.live}"/>`;
   b += T(NX + 40, NY + 35, 'NOW', { size: 13, weight: 700, ls: 2, fill: t.text });
   b += T(NX + NW - 22, NY + 35, `${p.now.length} active engagements`, { size: 13, fill: t.dim, anchor: 'end' });
   b += `<line x1="${NX + 20}" y1="${NY + 52}" x2="${NX + NW - 20}" y2="${NY + 52}" stroke="${t.border}"/>`;
+  const step = (NH - 76) / p.now.length;
   p.now.forEach((n, i) => {
-    const y = NY + 84 + i * 58;
+    const y = NY + 80 + i * step;
     b += `<g class="fade"${delay(0.3 + i * 0.15)}>`;
-    b += `<rect x="${NX + 20}" y="${y - 16}" width="4" height="40" rx="2" fill="${P.ai}"/>`;
+    b += `<rect x="${NX + 20}" y="${y - 15}" width="4" height="38" rx="2" fill="${P[n.pillar]}"/>`;
     b += T(NX + 36, y, n.org, { size: 16, weight: 600, fill: t.text });
     b += T(NX + NW - 22, y, `since ${fmtMonth(n.since)}`, { size: 13, fill: t.dim, anchor: 'end' });
     b += T(NX + 36, y + 20, n.role, { size: 13, fill: t.muted });
     b += `</g>`;
   });
-  return svg(W, H, `${p.name}: Project Manager, AI Data QA and Creative Producer based in Bandung, Indonesia`, b);
+  return svg(W, H, `${p.name}: ${p.eyebrow.map(([s]) => s.toLowerCase()).join(', ')}. Based in Bandung, Indonesia`, b);
 }
 
 /* ------------------------------------------------------------------ kpis */
@@ -176,10 +174,14 @@ export function renderRoadmap(t, p, now) {
   const ly = H - 26;
   hatch(t.muted, 'hl');
   b += `<rect x="28" y="${ly - 10}" width="22" height="10" rx="3" fill="${t.muted}"/>` + T(58, ly, 'dated role or project', { size: 13, fill: t.muted });
-  b += `<rect x="228" y="${ly - 10}" width="22" height="10" rx="3" fill="url(#hl)"/>` + T(258, ly, 'project within that year', { size: 13, fill: t.muted });
-  b += `<rect x="452" y="${ly - 12}" width="2" height="14" fill="${t.today}"/>` + T(462, ly, 'today, updated daily', { size: 13, fill: t.muted });
+  let lx = 228;
+  if (rm.groups.some((g) => g.rows.some((row) => row.children?.some((c) => c.approx)))) {
+    b += `<rect x="${lx}" y="${ly - 10}" width="22" height="10" rx="3" fill="url(#hl)"/>` + T(lx + 30, ly, 'project within that year', { size: 13, fill: t.muted });
+    lx += 224;
+  }
+  b += `<rect x="${lx}" y="${ly - 12}" width="2" height="14" fill="${t.today}"/>` + T(lx + 10, ly, 'today, updated daily', { size: 13, fill: t.muted });
 
-  return svg(W, H, 'Career roadmap as a Gantt chart: AI data quality roles since 2026, project manager at PT Neo Trix Asia 2025 to 2026, music composer at PT Charm Animation 2023 to 2024, Fiverr music producer 2021 to 2023, Telkom University 2018 to 2023',
+  return svg(W, H, 'Career roadmap as a Gantt chart. ' + rm.groups.map((g) => `${g.label.toLowerCase()}: ${g.rows.map((row) => `${row.title} (${row.start.slice(0, 4)}–${row.end ? row.end.slice(0, 4) : 'now'})`).join(', ')}`).join('. '),
     `<defs>${defs}</defs>${b}`);
 }
 
@@ -190,72 +192,6 @@ function bar(t, bx, by, bw, bh, fill, item, i, X1, labelColor) {
   let s = `<rect class="grow" x="${r(bx)}" y="${r(by)}" width="${r(bw)}" height="${bh}" rx="${bh / 2.5}" fill="${fill}"${delay(0.1 + i * 0.07)}/>`;
   s += T(right ? bx + bw + 10 : bx - 10, by + bh / 2 + 4.5, label, { size: 13, fill: labelColor ?? t.muted, anchor: right ? 'start' : 'end', cls: 'mono' });
   return s;
-}
-
-/* ----------------------------------------------------------- career mix */
-
-/** Months spent per pillar per calendar year, from dated top-level roles (education excluded). */
-export function roleMonthsByYear(groups, now) {
-  const out = {};
-  const nowM = Math.floor(monthNum(now));
-  for (const g of groups)
-    for (const row of g.rows) {
-      const k = row.pillar ?? g.pillar;
-      if (k === 'edu') continue;
-      const end = row.end ? monthNum(row.end) : nowM;
-      for (let m = monthNum(row.start); m <= end; m++) {
-        const y = Math.floor(m / 12);
-        out[y] ??= {};
-        out[y][k] = (out[y][k] ?? 0) + 1;
-      }
-    }
-  return out;
-}
-
-export function renderMix(t, p, now) {
-  const W = 1000, H = 380, CX0 = 76, CX1 = 600, CY0 = 92, CY1 = 312;
-  const data = roleMonthsByYear(p.roadmap.groups, now);
-  const years = Object.keys(data).map(Number).sort((a, b) => a - b);
-  const order = ['creative', 'delivery', 'ai', 'ops'];
-  const tot = (y) => order.reduce((s, k) => s + (data[y][k] ?? 0), 0);
-  const yMax = Math.ceil(Math.max(...years.map(tot)) / 6) * 6;
-  const yy = (v) => CY1 - (v / yMax) * (CY1 - CY0);
-
-  let b = box(t, 0.5, 0.5, W - 1, H - 1, { rx: 16 });
-  b += T(32, 42, 'Career mix by year', { size: 18, weight: 700, fill: t.text });
-  b += T(32, 64, 'Months spent in each discipline. Ongoing roles count up to today.', { size: 13, fill: t.muted });
-  for (let v = 0; v <= yMax; v += 6) {
-    b += `<line x1="${CX0}" y1="${r(yy(v))}" x2="${CX1}" y2="${r(yy(v))}" stroke="${t.grid}"${v === 12 ? ' stroke-dasharray="4 4"' : ''}/>`;
-    b += T(CX0 - 10, yy(v) + 4, String(v), { size: 13, fill: t.dim, anchor: 'end', cls: 'mono' });
-  }
-  const slot = (CX1 - CX0) / years.length, CW = Math.min(56, slot * 0.6);
-  years.forEach((yr, i) => {
-    const cx = CX0 + slot * i + (slot - CW) / 2;
-    let acc = 0;
-    for (const k of order) {
-      const v = data[yr][k] ?? 0;
-      if (!v) continue;
-      const top = yy(acc + v), h = yy(acc) - top;
-      b += `<rect class="rise" x="${r(cx)}" y="${r(top + 1)}" width="${r(CW)}" height="${r(Math.max(h - 2, 1))}" rx="4" fill="${t.pillar[k]}"${delay(0.1 + i * 0.12)}/>`;
-      acc += v;
-    }
-    b += T(cx + CW / 2, yy(acc) - 8, String(acc), { size: 13, weight: 700, fill: t.text, anchor: 'middle', cls: 'mono' });
-    b += T(cx + CW / 2, CY1 + 22, String(yr), { size: 13, fill: t.muted, anchor: 'middle', cls: 'mono' });
-  });
-
-  const totals = order.map((k) => [k, years.reduce((s, y) => s + (data[y][k] ?? 0), 0)]).filter(([, v]) => v);
-  const tmax = Math.max(...totals.map(([, v]) => v));
-  b += `<line x1="640" y1="92" x2="640" y2="${CY1 + 22}" stroke="${t.border}"/>`;
-  b += T(668, 100, 'TOTAL BY DISCIPLINE', { size: 12, weight: 700, ls: 1.5, fill: t.dim });
-  totals.forEach(([k, v], i) => {
-    const ry = 136 + i * 46;
-    b += T(668, ry, PILLAR_LABEL[k], { size: 14, weight: 600, fill: t.text });
-    b += T(960, ry, `${v} mo`, { size: 13, weight: 700, fill: t.pillar[k], anchor: 'end', cls: 'mono' });
-    b += `<rect x="668" y="${ry + 9}" width="292" height="6" rx="3" fill="${t.grid}"/>`;
-    b += `<rect class="grow" x="668" y="${ry + 9}" width="${r((292 * v) / tmax)}" height="6" rx="3" fill="${t.pillar[k]}"${delay(0.3 + i * 0.12)}/>`;
-  });
-  b += T(32, H - 22, 'Dashed line = 12 months. Taller columns mean roles running in parallel.', { size: 13, fill: t.dim });
-  return svg(W, H, 'Career mix by year: ' + totals.map(([k, v]) => `${PILLAR_LABEL[k]} ${v} months`).join(', '), b);
 }
 
 /* ---------------------------------------------------------------- process */
@@ -309,6 +245,33 @@ export function renderWork(t, w) {
   return svg(W, H, `${w.title} (${w.year}), ${w.role.toLowerCase()}: ${w.body.join(' ')}`, b);
 }
 
+/* ----------------------------------------------------------- project row */
+
+export function renderProjectRow(t, items) {
+  const W = 1000, GAP = 16, n = items.length, CW = (W - (n - 1) * GAP) / n;
+  const H = 120 + Math.max(...items.map((it) => it.body.length)) * 21 + 62;
+  let b = '';
+  items.forEach((it, i) => {
+    const x = 0.5 + i * (CW + GAP), c = t.pillar[it.pillar];
+    b += `<g class="fade"${delay(i * 0.12)}>`;
+    b += box(t, x, 0.5, CW - 1, H - 1);
+    b += `<circle class="pulse" cx="${r(x + 28)}" cy="30" r="5" fill="${t.live}"/>`;
+    b += T(x + 42, 35, it.eyebrow, { size: 12, weight: 700, ls: 1.4, fill: c });
+    b += T(x + 22, 68, it.title, { size: 19, weight: 700, fill: t.text });
+    b += T(x + 22, 90, it.sub, { size: 13, fill: t.muted, cls: 'mono' });
+    it.body.forEach((line, j) => (b += T(x + 22, 122 + j * 21, line, { size: 14, fill: t.muted })));
+    let px = x + 22;
+    for (const tag of it.tags) {
+      const pw = tw(tag, 13) + 20;
+      b += `<rect x="${r(px)}" y="${H - 48}" width="${r(pw)}" height="26" rx="13" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-opacity=".35"/>`;
+      b += T(px + pw / 2, H - 30.5, tag, { size: 13, weight: 600, fill: c, anchor: 'middle' });
+      px += pw + 6;
+    }
+    b += `</g>`;
+  });
+  return svg(W, H, items.map((it) => `${it.title}, ${it.sub}: ${it.body.join(' ')}`).join(' '), b);
+}
+
 /* ---------------------------------------------------------------- toolkit */
 
 /** Lay pills out left to right, wrapping at maxW. Returns pills [{s,x,y,w}] and the total height. */
@@ -328,7 +291,8 @@ export function renderToolkit(t, p) {
   const W = 1000, GAP = 16, CW = (W - 2 * GAP) / 3, IN = 22;
   const cols = p.toolkit.map((g) => layoutPills(g.items, CW - 2 - 2 * IN));
   const CH = 66 + Math.max(...cols.map((c) => c.height)) + 10;
-  const also = layoutPills(p.toolkitAlso, W - 2 - 2 * IN - 70);
+  const LW = tw(p.toolkitAlso.title, 14, true) + 24;
+  const also = layoutPills(p.toolkitAlso.items, W - 2 - 2 * IN - LW);
   const AH = also.height + 26;
   const H = CH + GAP + AH + 2;
   const pill = (x, y, w, s, c) =>
@@ -347,9 +311,9 @@ export function renderToolkit(t, p) {
   });
   const ay = CH + GAP + 1;
   b += box(t, 1, ay, W - 2, AH);
-  b += T(IN, ay + 32, 'Also', { size: 14, weight: 700, fill: t.text });
-  for (const pl of also.pills) b += pill(IN + 70 + pl.x, ay + 13 + pl.y, pl.w, pl.s);
-  return svg(W, H, 'Toolkit. ' + p.toolkit.map((g) => `${g.title}: ${g.items.join(', ')}`).join('. ') + `. Also: ${p.toolkitAlso.join(', ')}`, b);
+  b += T(IN, ay + 32, p.toolkitAlso.title, { size: 14, weight: 700, fill: t.muted });
+  for (const pl of also.pills) b += pill(IN + LW + pl.x, ay + 13 + pl.y, pl.w, pl.s);
+  return svg(W, H, 'Toolkit. ' + [...p.toolkit, p.toolkitAlso].map((g) => `${g.title}: ${g.items.join(', ')}`).join('. '), b);
 }
 
 /* ------------------------------------------------------------------ certs */
@@ -376,10 +340,10 @@ export function renderAll(t, p, now) {
     ['hero.svg', renderHero(t, p)],
     ['kpis.svg', renderKpis(t, p)],
     ['roadmap.svg', renderRoadmap(t, p, now)],
-    ['mix.svg', renderMix(t, p, now)],
+    ['ai-work.svg', renderProjectRow(t, p.aiWork)],
     ['process.svg', renderProcess(t, p)],
     ['toolkit.svg', renderToolkit(t, p)],
     ['certs.svg', renderCerts(t, p)],
-    ...p.work.map((w) => [`${w.file}.svg`, renderWork(t, w)]),
+    ...p.builds.map((w) => [`${w.file}.svg`, renderWork(t, w)]),
   ];
 }

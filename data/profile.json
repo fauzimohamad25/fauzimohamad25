@@ -1,22 +1,44 @@
 {
   "name": "Mohamad Fauzi",
-  "eyebrow": [["PROJECT MANAGER", "delivery"], ["AI DATA QA", "ai"], ["CREATIVE PRODUCER", "creative"]],
-  "statement": ["I turn creative and AI-data work into clear plans,", "tight budgets and deliverables that ship on time."],
+  "eyebrow": [["AI DATA QUALITY", "ai"], ["PROJECT MANAGER", "delivery"], ["BUILDER", "build"]],
+  "statement": ["I review AI training data, run tech projects end to end,", "and build for the web with Astro and TypeScript."],
   "location": "Bandung, Indonesia  ·  Remote  ·  UTC+7",
 
   "now": [
-    { "org": "Welo Data", "role": "AI video annotation QA · Project Cursa", "since": "2026-11" },
-    { "org": "Mercor", "role": "Technical workflow specialist · Project Odin", "since": "2026-10" },
-    { "org": "Beatpulselabs", "role": "Music annotation for AI training data", "since": "2026-04" }
+    { "org": "Welo Data", "role": "AI video annotation QA · Project Cursa", "since": "2026-11", "pillar": "ai" },
+    { "org": "Mercor", "role": "AI workflow specialist · Project Odin", "since": "2026-10", "pillar": "ai" },
+    { "org": "Beatpulselabs", "role": "Audio annotation for AI training data", "since": "2026-04", "pillar": "ai" },
+    { "org": "Workelana.com", "role": "Co-building with Astro + TypeScript", "since": "2026-11", "pillar": "build" }
   ],
 
   "kpis": [
-    { "value": "40%", "label": "vendor costs cut (up to)", "sub": "3D animation vendors · PT Neo Trix Asia", "pillar": "delivery" },
-    { "value": "5+ yrs", "label": "in creative & media production", "sub": "music, animation and campaigns since 2021", "pillar": "creative" },
     { "value": "3", "label": "AI data projects in parallel", "sub": "Welo Data · Mercor · Beatpulselabs", "pillar": "ai" },
-    { "value": "5★", "label": "Fiverr rating, repeat clients", "sub": "agencies and artists in SG · MY · UK", "pillar": "creative" },
-    { "value": "4", "label": "industries shipped in", "sub": "animation · music · AI/ML · advertising", "pillar": "delivery" },
-    { "value": "5", "label": "certifications", "sub": "Scrum · PM · product · ITSM · SAP", "pillar": "delivery" }
+    { "value": "2", "label": "data modalities reviewed", "sub": "video and audio, for model training", "pillar": "ai" },
+    { "value": "0 KB", "label": "client-side JavaScript shipped", "sub": "Workelana.com · Astro + TypeScript", "pillar": "build" },
+    { "value": "40%", "label": "vendor costs cut (up to)", "sub": "production vendors · PT Neo Trix Asia", "pillar": "delivery" },
+    { "value": "5", "label": "certifications", "sub": "Scrum · PM · product · ITSM · SAP", "pillar": "delivery" },
+    { "value": "B.Sc.", "label": "Information Systems", "sub": "Telkom University, 2023", "pillar": "build" }
+  ],
+
+  "aiWork": [
+    { "eyebrow": "SINCE NOV 2026", "title": "Welo Data", "sub": "AI Data QA Reviewer · Project Cursa", "pillar": "ai",
+      "body": ["Review and validate AI video annotations", "for accuracy, consistency and guideline", "compliance. Flag errors and edge cases", "with structured feedback."],
+      "tags": ["Video", "QA", "Multimodal"] },
+    { "eyebrow": "SINCE OCT 2026", "title": "Mercor", "sub": "Workflow Specialist · Project Odin", "pillar": "ai",
+      "body": ["Run, document and evaluate end-to-end", "software workflows on macOS, explaining", "each decision, to produce training data", "for AI research."],
+      "tags": ["Workflows", "macOS", "Evaluation"] },
+    { "eyebrow": "SINCE APR 2026", "title": "Beatpulselabs", "sub": "Audio Annotator · AI/ML datasets", "pillar": "ai",
+      "body": ["Annotate tracks for composition, genre,", "instrumentation and mood, turning audio", "into structured labels for music-", "understanding models."],
+      "tags": ["Audio", "Labeling", "Datasets"] }
+  ],
+
+  "builds": [
+    { "file": "build-workelana", "year": "2026", "role": "CO-BUILDER", "title": "Workelana.com", "pillar": "build", "href": "https://workelana.com",
+      "body": ["Site for an Indonesian remote-work", "community. Astro + TypeScript, zero client", "JavaScript, strict CSP and build-time checks."],
+      "tags": ["Astro", "TypeScript", "Netlify"] },
+    { "file": "build-profile", "year": "2026", "role": "BUILDER", "title": "This profile, as code", "pillar": "build", "href": "https://github.com/fauzimohamad25/fauzimohamad25",
+      "body": ["Every chart here is an SVG rendered from one", "JSON file by a Node.js script, tested, and", "rebuilt daily by GitHub Actions."],
+      "tags": ["Node.js", "GitHub Actions", "SVG"] }
   ],
 
   "roadmap": {
@@ -26,60 +48,45 @@
       { "label": "AI DATA QUALITY", "pillar": "ai", "rows": [
         { "title": "AI Data QA Reviewer", "org": "Welo Data · remote", "start": "2026-11", "end": null },
         { "title": "Technical Workflow Specialist", "org": "Mercor · remote", "start": "2026-10", "end": null },
-        { "title": "Music Annotator", "org": "Beatpulselabs · remote", "start": "2026-04", "end": null }
+        { "title": "Music Annotator (AI data)", "org": "Beatpulselabs · remote", "start": "2026-04", "end": null }
+      ]},
+      { "label": "BUILDING", "pillar": "build", "rows": [
+        { "title": "Co-builder, Workelana.com", "org": "Astro + TypeScript · Netlify", "start": "2026-11", "end": null },
+        { "title": "Profile-as-code", "org": "Node.js · GitHub Actions", "start": "2026-11", "end": null }
       ]},
       { "label": "PROJECT DELIVERY", "pillar": "delivery", "rows": [
-        { "title": "Co-builder, Workelana.com", "org": "Community website · Bandung", "start": "2026-11", "end": null },
         { "title": "Project Manager & Producer", "org": "PT Neo Trix Asia · Jakarta", "start": "2025-01", "end": "2026-02", "children": [
           { "title": "Paddle Pop: Games On! · LRC", "start": "2025-05", "end": "2025-07" }
         ]}
       ]},
-      { "label": "CREATIVE PRODUCTION", "pillar": "creative", "rows": [
-        { "title": "Music Composer & Licensing", "org": "PT Charm Animation International", "start": "2023-05", "end": "2024-12", "children": [
-          { "title": "Pawpawland nursery rhymes", "start": "2024-01", "end": "2024-12", "approx": true },
-          { "title": "Makuku \"Anti Gumpal!\" campaign", "start": "2024-01", "end": "2024-12", "approx": true }
-        ]},
-        { "title": "Music Producer", "org": "Fiverr · remote", "start": "2021-07", "end": "2023-05" }
-      ]},
       { "label": "FOUNDATION", "pillar": "edu", "rows": [
-        { "title": "Secretariat Admin Intern", "org": "PT Pos Indonesia · Bandung", "start": "2021-07", "end": "2022-01", "pillar": "ops" },
-        { "title": "B.Sc. Information Systems", "org": "Telkom University · Bandung", "start": "2018-08", "end": "2023-02" }
+        { "title": "B.Sc. Information Systems", "org": "Telkom University · Bandung", "start": "2018-08", "end": "2023-02" },
+        { "title": "Secretariat Admin Intern", "org": "PT Pos Indonesia · Bandung", "start": "2021-07", "end": "2022-01" }
+      ]},
+      { "label": "CREATIVE SIDE", "pillar": "side", "rows": [
+        { "title": "Music Composer & Licensing", "org": "PT Charm Animation International", "start": "2023-05", "end": "2024-12" },
+        { "title": "Music Producer", "org": "Fiverr · remote", "start": "2021-07", "end": "2023-05" }
       ]}
     ]
   },
 
   "process": [
-    { "title": "Project delivery", "pillar": "delivery", "steps": [
-      ["Brief & scope", "Notion"], ["Plan & budget", "Jira · Trello"], ["Coordinate", "teams · vendors"],
-      ["Produce", "3D · audio · video"], ["Review & QC", "masters · metadata"], ["Ship & report", "release · retro"]
-    ]},
     { "title": "AI data quality", "pillar": "ai", "steps": [
-      ["Study guidelines", "specs · rubrics"], ["Annotate & review", "video · music"], ["Flag edge cases", "errors · ambiguity"],
+      ["Study guidelines", "specs · rubrics"], ["Annotate & review", "video · audio"], ["Flag edge cases", "errors · ambiguity"],
       ["Give feedback", "structured, actionable"], ["Clean dataset", "accurate · consistent"]
+    ]},
+    { "title": "Tech project delivery", "pillar": "delivery", "steps": [
+      ["Brief & scope", "Notion"], ["Plan sprints", "Jira · Trello"], ["Coordinate", "teams · vendors"],
+      ["Build", "web · media"], ["Review & QA", "checks · CI"], ["Ship & retro", "release · report"]
     ]}
   ],
 
-  "work": [
-    { "file": "work-paddle-pop", "year": "2025", "role": "PROJECT MANAGER, LRC", "title": "Petualangan Paddle Pop: Games On!", "pillar": "delivery",
-      "body": ["Ran the lighting, rendering and compositing", "pipeline: resource planning, workflow design,", "budgeting and on-time delivery to the client."],
-      "tags": ["Animation", "3D pipeline", "Budgeting"] },
-    { "file": "work-makuku", "year": "2024", "role": "MUSIC PRODUCER", "title": "Makuku SAP Diapers: \"Anti Gumpal!\"", "pillar": "creative",
-      "body": ["Rearranged the campaign song for a national", "dance challenge, keeping music, choreography", "and visuals in sync for social media."],
-      "tags": ["Advertising", "Music", "Social campaign"] },
-    { "file": "work-pawpawland", "year": "2024", "role": "MUSIC COMPOSER", "title": "Pawpawland Nursery Rhymes", "pillar": "creative",
-      "body": ["Took children's music videos from concept to", "release, and acquired classic songs by Pak", "Kasur, Indonesia's legendary songwriter."],
-      "tags": ["Kids content", "Licensing", "Music video"] },
-    { "file": "work-workelana", "year": "2026", "role": "CO-BUILDER", "title": "Workelana.com", "pillar": "delivery",
-      "body": ["Website for an Indonesian remote-work", "community. Astro + TypeScript, zero client", "JavaScript and strict security headers."],
-      "tags": ["Community", "Web", "Astro"] }
-  ],
-
   "toolkit": [
-    { "title": "Project delivery", "pillar": "delivery", "items": ["Notion", "Jira", "Trello", "Airtable", "Agile", "Scrum", "Kanban", "Waterfall", "Sprint planning", "Budgeting", "Risk management", "Vendor negotiation"] },
-    { "title": "AI data quality", "pillar": "ai", "items": ["Video annotation QA", "Music annotation", "Multimodal data", "Guideline compliance", "Edge-case triage", "Structured feedback"] },
-    { "title": "Creative production", "pillar": "creative", "items": ["Ableton Live", "Studio One", "Mastering QC", "Licensing & IP", "A&R", "Spotify for Artists", "YouTube Studio", "Chartmetric"] }
+    { "title": "AI data quality", "pillar": "ai", "items": ["Video annotation QA", "Audio annotation", "Multimodal data", "Guideline compliance", "Edge-case triage", "Structured feedback", "Workflow documentation"] },
+    { "title": "Build", "pillar": "build", "items": ["Astro", "TypeScript", "Node.js", "Zod", "Netlify", "GitHub Actions", "Git", "CSP & security headers", "SVG data viz"] },
+    { "title": "Project delivery", "pillar": "delivery", "items": ["Notion", "Jira", "Trello", "Airtable", "Agile", "Scrum", "Kanban", "Sprint planning", "Budgeting", "Risk management", "Vendor negotiation"] }
   ],
-  "toolkitAlso": ["Google Workspace", "Microsoft Office", "Astro", "TypeScript", "Netlify", "GitHub Actions", "Git"],
+  "toolkitAlso": { "title": "Creative side", "items": ["Ableton Live", "Studio One", "Licensing & IP", "Spotify for Artists", "YouTube Studio"] },
 
   "certs": [
     { "year": "2025", "title": ["Complete Agile", "Scrum Master"], "issuer": "Udemy" },
