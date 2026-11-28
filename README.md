@@ -17,9 +17,15 @@
 ```yaml
 name:      Mohamad Fauzi
 role:      Project Manager · AI Data QA · Creative Producer
-now:       [Welo Data — AI video QA, Mercor — Project Odin, Beatpulselabs — music annotation]
+now:
+  - Welo Data · AI video annotation QA
+  - Mercor · Project Odin
+  - Beatpulselabs · music annotation
 focus:     [delivery, pipeline-design, data-quality, music-production]
-stack:     { pm: [Notion, Jira, Trello, Airtable], method: [Agile, Scrum, Kanban, Waterfall], audio: [Ableton Live, Studio One] }
+stack:
+  pm:      [Notion, Jira, Trello, Airtable]
+  method:  [Agile, Scrum, Kanban, Waterfall]
+  audio:   [Ableton Live, Studio One]
 education: B.Sc. Information Systems, Telkom University (2023)
 based_in:  Bandung, Indonesia · UTC+7 · remote
 languages: [Bahasa Indonesia, English]
