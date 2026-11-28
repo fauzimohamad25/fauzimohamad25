@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/**', 'data/**']
+    paths: ['scripts/**', 'data/**', '.github/workflows/**']
 
 permissions:
   contents: write
@@ -25,8 +25,6 @@ jobs:
           node-version: 22
       - run: node --test scripts/*.test.mjs
       - run: node scripts/build.mjs
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit if changed
         run: |
           git config user.name 'github-actions[bot]'

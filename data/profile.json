@@ -1,0 +1,91 @@
+{
+  "name": "Mohamad Fauzi",
+  "eyebrow": [["PROJECT MANAGER", "delivery"], ["AI DATA QA", "ai"], ["CREATIVE PRODUCER", "creative"]],
+  "statement": ["I turn creative and AI-data work into clear plans,", "tight budgets and deliverables that ship on time."],
+  "location": "Bandung, Indonesia  ·  Remote  ·  UTC+7",
+
+  "now": [
+    { "org": "Welo Data", "role": "AI video annotation QA · Project Cursa", "since": "2026-11" },
+    { "org": "Mercor", "role": "Technical workflow specialist · Project Odin", "since": "2026-10" },
+    { "org": "Beatpulselabs", "role": "Music annotation for AI training data", "since": "2026-04" }
+  ],
+
+  "kpis": [
+    { "value": "40%", "label": "vendor costs cut (up to)", "sub": "3D animation vendors · PT Neo Trix Asia", "pillar": "delivery" },
+    { "value": "5+ yrs", "label": "in creative & media production", "sub": "music, animation and campaigns since 2021", "pillar": "creative" },
+    { "value": "3", "label": "AI data projects in parallel", "sub": "Welo Data · Mercor · Beatpulselabs", "pillar": "ai" },
+    { "value": "5★", "label": "Fiverr rating, repeat clients", "sub": "agencies and artists in SG · MY · UK", "pillar": "creative" },
+    { "value": "4", "label": "industries shipped in", "sub": "animation · music · AI/ML · advertising", "pillar": "delivery" },
+    { "value": "5", "label": "certifications", "sub": "Scrum · PM · product · ITSM · SAP", "pillar": "delivery" }
+  ],
+
+  "roadmap": {
+    "rangeStart": "2018-07",
+    "rangeEnd": "2027-01",
+    "groups": [
+      { "label": "AI DATA QUALITY", "pillar": "ai", "rows": [
+        { "title": "AI Data QA Reviewer", "org": "Welo Data · remote", "start": "2026-11", "end": null },
+        { "title": "Technical Workflow Specialist", "org": "Mercor · remote", "start": "2026-10", "end": null },
+        { "title": "Music Annotator", "org": "Beatpulselabs · remote", "start": "2026-04", "end": null }
+      ]},
+      { "label": "PROJECT DELIVERY", "pillar": "delivery", "rows": [
+        { "title": "Co-builder, Workelana.com", "org": "Community website · Bandung", "start": "2026-11", "end": null },
+        { "title": "Project Manager & Producer", "org": "PT Neo Trix Asia · Jakarta", "start": "2025-01", "end": "2026-02", "children": [
+          { "title": "Paddle Pop: Games On! · LRC", "start": "2025-05", "end": "2025-07" }
+        ]}
+      ]},
+      { "label": "CREATIVE PRODUCTION", "pillar": "creative", "rows": [
+        { "title": "Music Composer & Licensing", "org": "PT Charm Animation International", "start": "2023-05", "end": "2024-12", "children": [
+          { "title": "Pawpawland nursery rhymes", "start": "2024-01", "end": "2024-12", "approx": true },
+          { "title": "Makuku \"Anti Gumpal!\" campaign", "start": "2024-01", "end": "2024-12", "approx": true }
+        ]},
+        { "title": "Music Producer", "org": "Fiverr · remote", "start": "2021-07", "end": "2023-05" }
+      ]},
+      { "label": "FOUNDATION", "pillar": "edu", "rows": [
+        { "title": "Secretariat Admin Intern", "org": "PT Pos Indonesia · Bandung", "start": "2021-07", "end": "2022-01", "pillar": "ops" },
+        { "title": "B.Sc. Information Systems", "org": "Telkom University · Bandung", "start": "2018-08", "end": "2023-02" }
+      ]}
+    ]
+  },
+
+  "process": [
+    { "title": "Project delivery", "pillar": "delivery", "steps": [
+      ["Brief & scope", "Notion"], ["Plan & budget", "Jira · Trello"], ["Coordinate", "teams · vendors"],
+      ["Produce", "3D · audio · video"], ["Review & QC", "masters · metadata"], ["Ship & report", "release · retro"]
+    ]},
+    { "title": "AI data quality", "pillar": "ai", "steps": [
+      ["Study guidelines", "specs · rubrics"], ["Annotate & review", "video · music"], ["Flag edge cases", "errors · ambiguity"],
+      ["Give feedback", "structured, actionable"], ["Clean dataset", "accurate · consistent"]
+    ]}
+  ],
+
+  "work": [
+    { "file": "work-paddle-pop", "year": "2025", "role": "PROJECT MANAGER, LRC", "title": "Petualangan Paddle Pop: Games On!", "pillar": "delivery",
+      "body": ["Ran the lighting, rendering and compositing", "pipeline: resource planning, workflow design,", "budgeting and on-time delivery to the client."],
+      "tags": ["Animation", "3D pipeline", "Budgeting"] },
+    { "file": "work-makuku", "year": "2024", "role": "MUSIC PRODUCER", "title": "Makuku SAP Diapers: \"Anti Gumpal!\"", "pillar": "creative",
+      "body": ["Rearranged the campaign song for a national", "dance challenge, keeping music, choreography", "and visuals in sync for social media."],
+      "tags": ["Advertising", "Music", "Social campaign"] },
+    { "file": "work-pawpawland", "year": "2024", "role": "MUSIC COMPOSER", "title": "Pawpawland Nursery Rhymes", "pillar": "creative",
+      "body": ["Took children's music videos from concept to", "release, and acquired classic songs by Pak", "Kasur, Indonesia's legendary songwriter."],
+      "tags": ["Kids content", "Licensing", "Music video"] },
+    { "file": "work-workelana", "year": "2026", "role": "CO-BUILDER", "title": "Workelana.com", "pillar": "delivery",
+      "body": ["Website for an Indonesian remote-work", "community. Astro + TypeScript, zero client", "JavaScript and strict security headers."],
+      "tags": ["Community", "Web", "Astro"] }
+  ],
+
+  "toolkit": [
+    { "title": "Project delivery", "pillar": "delivery", "items": ["Notion", "Jira", "Trello", "Airtable", "Agile", "Scrum", "Kanban", "Waterfall", "Sprint planning", "Budgeting", "Risk management", "Vendor negotiation"] },
+    { "title": "AI data quality", "pillar": "ai", "items": ["Video annotation QA", "Music annotation", "Multimodal data", "Guideline compliance", "Edge-case triage", "Structured feedback"] },
+    { "title": "Creative production", "pillar": "creative", "items": ["Ableton Live", "Studio One", "Mastering QC", "Licensing & IP", "A&R", "Spotify for Artists", "YouTube Studio", "Chartmetric"] }
+  ],
+  "toolkitAlso": ["Google Workspace", "Microsoft Office", "Astro", "TypeScript", "Netlify", "GitHub Actions", "Git"],
+
+  "certs": [
+    { "year": "2025", "title": ["Complete Agile", "Scrum Master"], "issuer": "Udemy" },
+    { "year": "2025", "title": ["Project & Product", "Mgmt Bootcamp"], "issuer": "MySkill" },
+    { "year": "2024", "title": ["Mastering Product", "Management"], "issuer": "Kelas.com" },
+    { "year": "2021", "title": ["IT Service", "Management"], "issuer": "BNSP" },
+    { "year": "2021", "title": ["SAP 01", "Fundamental"], "issuer": "SAP" }
+  ]
+}
